@@ -1,18 +1,11 @@
-const express = require('express');
-const aiRoutes = require('./routes/ai.routes')
-const cors = require('cors')
+import express from "express";
+import cors from "cors";
+import aiRoutes from "./routes/ai.routes.js";
 
-const app = express()
+const app = express();
 
-app.use(cors())
+app.use(cors());
+app.use(express.json());
+app.use("/ai", aiRoutes);
 
-
-app.use(express.json())
-
-app.get('/', (req, res) => {
-    res.send('Hello World')
-})
-
-app.use('/ai', aiRoutes)
-
-module.exports = app
+export default app;

@@ -1,6 +1,7 @@
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_KEY);
+
 const model = genAI.getGenerativeModel({
     model: "gemini-2.0-flash",
     systemInstruction: `
@@ -57,7 +58,7 @@ const model = genAI.getGenerativeModel({
                 async function fetchData() {
                     try {
                         const response = await fetch('/api/data');
-                        if (!response.ok) throw new Error("HTTP error! Status: $\{response.status}");
+                        if (!response.ok) throw new Error("HTTP error! Status: \${response.status}");
                         return await response.json();
                     } catch (error) {
                         console.error("Failed to fetch data:", error);
@@ -80,13 +81,12 @@ const model = genAI.getGenerativeModel({
 });
 
 
-async function generateContent(prompt) {
+export async function generateContent(prompt) {
     const result = await model.generateContent(prompt);
 
-    console.log(result.response.text())
+    console.log(result.response.text());
 
     return result.response.text();
-
 }
 
-module.exports = generateContent    
+export default generateContent;
